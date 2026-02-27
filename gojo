@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Gojo oppa ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Dancing Script', cursive;
+    background: linear-gradient(to bottom, #f0f8ff, #e6f2ff);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  #message {
+    font-size: 3em;
+    color: #3b82f6;
+    text-align: center;
+    padding: 0 10px;
+    animation: float 2s infinite alternate;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-15px); }
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+  }
+
+  @media (max-width: 600px) {
+    #message {
+      font-size: 2em;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="message">Happy Birthday, Gojo oppa 💙🎂</div>
+<canvas id="confetti"></canvas>
+
+<script>
+  // Confetti animation
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  let width = canvas.width = window.innerWidth;
+  let height = canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  const confettiCount = 150;
+  const confetti = [];
+
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  class Confetto {
+    constructor() {
+      this.x = random(0, width);
+      this.y = random(-height, 0);
+      this.size = random(5, 12);
+      this.speedY = random(1, 3);
+      this.speedX = random(-2, 2);
+      this.color = `hsl(${random(180, 240)}, 70%, 60%)`; // blueish confetti
+      this.rotation = random(0, 360);
+      this.rotationSpeed = random(-5, 5);
+    }
+
+    update() {
+      this.y += this.speedY;
+      this.x += this.speedX;
+      this.rotation += this.rotationSpeed;
+
+      if (this.y > height) {
+        this.y = random(-20, -5);
+        this.x = random(0, width);
+      }
+    }
+
+    draw() {
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.rotation * Math.PI / 180);
+      ctx.fillStyle = this.color;
+      ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+      ctx.restore();
+    }
+  }
+
+  for (let i = 0; i < confettiCount; i++) {
+    confetti.push(new Confetto());
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    confetti.forEach(c => {
+      c.update();
+      c.draw();
+    });
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>
+
+</body>
+</html>
